@@ -1,97 +1,141 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# TaskBoard - React Native Task Manager
 
-# Getting Started
+Features
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+- **Authentication** - Mock JWT-based login system
+- **Task Management** - Full CRUD operations (Create, Read, Update, Delete)
+- **Filtering** - Filter tasks by status (All, Pending, Completed)
+- **Pagination** - Efficient data loading with pagination support
+- **Pull-to-Refresh** - Refresh task list with pull gesture
+- **Theme Toggle** - Light and Dark mode with persistence
+- **Responsive Design** - Works seamlessly on all device sizes
+- **Error Handling** - Comprehensive error states with retry functionality
+- **Loading States** - Visual feedback for all async operations
+- **Form Validation** - Client-side validation for all inputs
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Architecture: MVVM (Model-View-ViewModel)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+This project follows the **MVVM architectural pattern** for clean separation of concerns:
 
-```sh
-# Using npm
-npm start
+Tech Stack
 
-# OR using Yarn
-yarn start
-```
+| **Language** | TypeScript 5.3 |
+| **State Management** | Redux Toolkit 2.0 |
+| **Navigation** | React Navigation 6.1 |
+| **HTTP Client** | Axios 1.6 |
+| **Local Storage** | AsyncStorage 1.21 |
+| **Styling** | StyleSheet + react-native-size-matters |
+| **Testing** | Jest + React Native Testing Library |
 
-## Step 2: Build and run your app
+### Run the Application
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+**iOS:**
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+**Android:**
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+npm run android
+```
 
-## Step 3: Modify your app
+## Reusable Components
 
-Now that you have successfully run the app, let's make changes!
+### Form Components\*\*
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+- `Button` - Configurable button with loading states
+- `Input` - Text input with label and error handling
+- `TextArea` - Multi-line text input
+- `Checkbox` - Checkbox with label
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### UI Components
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- `Header` - Screen header with back button and actions
+- `IconButton` - Icon-based button
+- `FloatingActionButton` - FAB for primary actions
+- `FilterBar` - Filter toggle buttons
+- `TaskCard` - Task list item card
+- `LoadingState` - Loading spinner
+- `EmptyState` - Empty list message
+- `ErrorState` - Error message with retry
 
-## Congratulations! :tada:
+### Test Coverage
 
-You've successfully run and modified your React Native App. :partying_face:
+- Redux slice reducers
+  - Async thunks
+- Utility functions
+- Component rendering
 
-### Now what?
+---
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## Theming
 
-# Troubleshooting
+The app supports **Light and Dark modes**:
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- User can toggle theme via icon button
+- Theme preference persisted in AsyncStorage
+- Smooth transitions between themes
+- Colors configured in `src/theme/colors.ts`
 
-# Learn More
+---
 
-To learn more about React Native, take a look at the following resources:
+## Responsive Design
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- Uses `react-native-size-matters` for responsive scaling
+- `scale()` - Horizontal scaling
+- `verticalScale()` - Vertical scaling
+- `moderateScale()` - Balanced scaling for fonts
+- Works on all device sizes (iPhone SE to iPad Pro)
+
+---
+
+**Creating a Task:**
+
+```
+1. User fills form (View)
+2. User clicks "Create Task" button
+3. View dispatches createTask action
+4. ViewModel (tasksSlice) processes action
+5. API call made via tasksApi
+6. Response updates Redux state
+7. View re-renders with new data
+```
+
+---
+
+Performance Optimizations
+
+- `React.memo` for expensive components
+- `useCallback` for event handlers
+- `useMemo` for computed values
+- FlatList for efficient list rendering
+- Pagination for large datasets
+- Optimistic UI updates
+
+---
+
+- Login Screen
+- Tasks List (Light & Dark mode)
+- Task Detail
+- Add/Edit Task
+- Empty State
+- Error State
+
+---
+
+This project demonstrates:
+
+**Clean Architecture** - MVVM pattern with clear separation of concerns  
+ **Component-Based Design** - Small, reusable, testable components  
+ **State Management** - Redux Toolkit for predictable state  
+ **Type Safety** - Full TypeScript implementation  
+ **API Integration** - Axios with interceptors and error handling  
+ **Responsive UI** - Works on all device sizes  
+**Best Practices** - ESLint, Prettier, Git hooks  
+ **Production Ready** - Error handling, loading states, validation
+
+---

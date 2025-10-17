@@ -1,45 +1,46 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useEffect } from 'react';
+import { StatusBar } from 'react-native';
+import { Provider, useDispatch, useSelector } from 'react-redux';
+import { store, RootState, AppDispatch } from './src/store';
+import { initializeAuth } from './src/viewmodels/authSlice';
+import { initializeTheme } from './src/viewmodels/themeSlice';
+import AppNavigator from './src/navigation/AppNavigator';
+import { getColors } from './src/theme/colors';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+const AppContent: React.FC = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const isDark = useSelector((state: RootState) => state.theme.isDark);
+  const isInitialized = useSelector(
+    (state: RootState) => state.auth.isInitialized,
   );
-}
+  const colors = getColors(isDark);
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+  useEffect(() => {
+    dispatch(initializeAuth());
+    dispatch(initializeTheme());
+  }, [dispatch]);
+
+  if (!isInitialized) {
+    return null;
+  }
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
+    <>
+      <StatusBar
+        barStyle={isDark ? 'light-content' : 'dark-content'}
+        backgroundColor={colors.background}
       />
-    </View>
+      <AppNavigator />
+    </>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+const App: React.FC = () => {
+  return (
+    <Provider store={store}>
+      <AppContent />
+    </Provider>
+  );
+};
 
 export default App;
